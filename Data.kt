@@ -1,0 +1,247 @@
+package com.collin.musclemap
+
+import com.collin.musclemap.Muscle.*
+
+enum class Muscle(val label: String) {
+    CHEST("Chest"), SHOULDERS("Shoulders"), BICEPS("Biceps"), TRICEPS("Triceps"),
+    FOREARMS("Forearms"), ABS("Abs"), OBLIQUES("Obliques"), QUADS("Quads"),
+    CALVES("Calves"), TRAPS("Traps"), LATS("Lats"), LOWER_BACK("Lower Back"),
+    GLUTES("Glutes"), HAMSTRINGS("Hamstrings")
+}
+
+class Exercise(
+    val name: String,
+    val primary: Muscle,
+    val secondary: List<Muscle>,
+    val equipment: String,
+    val level: String,
+    val sets: String,
+    val steps: List<String>,
+    val tip: String
+)
+
+private fun ex(
+    n: String, p: Muscle, sec: List<Muscle>, eq: String, lv: String,
+    sets: String, steps: String, tip: String
+) = Exercise(n, p, sec, eq, lv, sets, steps.split("|"), tip)
+
+object Library {
+    val all: List<Exercise> = listOf(
+        // CHEST
+        ex("Push-Up", CHEST, listOf(SHOULDERS, TRICEPS, ABS), "Bodyweight", "Beginner", "3 × 10–15",
+            "Hands just wider than shoulders, body in one straight line|Lower your chest to a fist above the floor, elbows about 45° from your body|Press the floor away until your arms lock out",
+            "Squeeze glutes and abs so your hips never sag."),
+        ex("Barbell Bench Press", CHEST, listOf(TRICEPS, SHOULDERS), "Barbell", "Intermediate", "4 × 6–10",
+            "Lie back with eyes under the bar, feet planted, shoulder blades pinched together|Unrack and lower the bar to mid-chest with control|Drive the bar up to full lockout without bouncing it off your chest",
+            "Keep wrists stacked over elbows and use a spotter on heavy sets."),
+        ex("Incline Dumbbell Press", CHEST, listOf(SHOULDERS, TRICEPS), "Dumbbell", "Intermediate", "3 × 8–12",
+            "Set the bench to about 30° and hold the dumbbells at chest level|Press up and slightly together until your arms are straight|Lower slowly until you feel a deep stretch across the upper chest",
+            "Keep the incline low; a steep angle shifts the work onto your shoulders."),
+        ex("Cable Fly", CHEST, listOf(SHOULDERS), "Cable", "Intermediate", "3 × 12–15",
+            "Set pulleys at shoulder height and step forward with a slight bend in your elbows|Sweep your hands together in a wide arc until they meet in front of your chest|Open back out slowly until you feel the stretch",
+            "Think about hugging a tree. Don't let it turn into a press."),
+        ex("Chest Dip", CHEST, listOf(TRICEPS, SHOULDERS), "Bodyweight", "Advanced", "3 × 6–12",
+            "Grip parallel bars, lean your torso forward and cross your ankles behind you|Lower until your upper arms are about parallel to the floor|Press back up while keeping the forward lean",
+            "Don't go very deep if your shoulders feel pinchy."),
+        ex("Machine Chest Press", CHEST, listOf(TRICEPS, SHOULDERS), "Machine", "Beginner", "3 × 10–12",
+            "Adjust the seat so the handles line up with mid-chest|Press forward until your arms are almost straight|Return slowly until you feel a light stretch",
+            "Keep your back flat against the pad the whole time."),
+
+        // SHOULDERS
+        ex("Overhead Press", SHOULDERS, listOf(TRICEPS, TRAPS, ABS), "Barbell", "Intermediate", "4 × 5–8",
+            "Grip the bar just outside shoulder width, rest it on your upper chest, glutes tight|Press straight up, moving your head back then through once the bar passes|Lock out overhead, then lower back to your collarbone",
+            "Brace your core so you don't lean back and turn it into an incline press."),
+        ex("Dumbbell Lateral Raise", SHOULDERS, listOf(TRAPS), "Dumbbell", "Beginner", "3 × 12–20",
+            "Stand tall with dumbbells at your sides, slight bend in elbows|Raise your arms out to the sides until they reach shoulder height|Lower slowly over about 3 seconds",
+            "Lead with your elbows and go lighter than you think."),
+        ex("Arnold Press", SHOULDERS, listOf(TRICEPS), "Dumbbell", "Intermediate", "3 × 8–12",
+            "Start with dumbbells in front of your chest, palms facing you|Press up while rotating your palms to face forward|Reverse the motion on the way down",
+            "Move smoothly; no jerking the weights up."),
+        ex("Face Pull", SHOULDERS, listOf(TRAPS), "Cable", "Beginner", "3 × 15–20",
+            "Set a rope at upper-chest height and step back until the cable is tight|Pull the rope toward your face, splitting the ends past your ears|Squeeze your shoulder blades together, then return slowly",
+            "Great for rear delts and posture. Keep the weight light."),
+        ex("Dumbbell Rear Delt Fly", SHOULDERS, listOf(TRAPS), "Dumbbell", "Beginner", "3 × 12–15",
+            "Hinge forward at the hips with a flat back and dumbbells hanging down|Raise your arms out to the sides with a slight elbow bend|Pause at the top, then lower under control",
+            "Imagine pulling your elbows apart, not lifting your hands."),
+
+        // BICEPS
+        ex("Barbell Curl", BICEPS, listOf(FOREARMS), "Barbell", "Beginner", "3 × 8–12",
+            "Stand tall, grip the bar shoulder-width with palms up|Curl the bar up while keeping your elbows pinned to your sides|Lower fully until your arms are straight",
+            "No swinging. If you have to lean back, the weight is too heavy."),
+        ex("Hammer Curl", BICEPS, listOf(FOREARMS), "Dumbbell", "Beginner", "3 × 10–12",
+            "Hold dumbbells at your sides with palms facing each other|Curl up without rotating your wrists|Lower slowly to full extension",
+            "Hits the brachialis and forearms for thicker-looking arms."),
+        ex("Incline Dumbbell Curl", BICEPS, listOf(FOREARMS), "Dumbbell", "Intermediate", "3 × 10–12",
+            "Sit back on a bench set to about 45° with your arms hanging straight down|Curl both dumbbells up without moving your upper arms|Lower slowly to a full stretch",
+            "The stretched position at the bottom is where the growth happens."),
+        ex("Preacher Curl", BICEPS, listOf(FOREARMS), "Machine", "Intermediate", "3 × 8–12",
+            "Sit with your upper arms flat on the pad and grip the handles|Curl up until your forearms are almost vertical|Lower for 2–3 seconds until your arms are nearly straight",
+            "Don't slam into full lockout at the bottom."),
+
+        // TRICEPS
+        ex("Close-Grip Bench Press", TRICEPS, listOf(CHEST, SHOULDERS), "Barbell", "Intermediate", "3 × 6–10",
+            "Lie on a bench and grip the bar about shoulder-width|Lower the bar to your lower chest with elbows tucked|Press up until your arms lock out",
+            "Hands too close strains the wrists. Shoulder-width is enough."),
+        ex("Rope Pushdown", TRICEPS, listOf(), "Cable", "Beginner", "3 × 10–15",
+            "Stand at a high pulley with elbows pinned to your sides|Push the rope down and flare the ends apart at the bottom|Let your hands rise back up until your forearms are just past parallel",
+            "Keep your upper arms still; only the forearms move."),
+        ex("Overhead Dumbbell Extension", TRICEPS, listOf(), "Dumbbell", "Beginner", "3 × 10–12",
+            "Hold one dumbbell with both hands overhead|Bend your elbows to lower it behind your head|Extend back up without flaring your elbows",
+            "The overhead position stretches the long head, the biggest part of the triceps."),
+        ex("Bench Dip", TRICEPS, listOf(CHEST, SHOULDERS), "Bodyweight", "Beginner", "3 × 10–15",
+            "Hands on a bench behind you, legs out in front|Lower until your elbows reach about 90°|Press back up to full extension",
+            "Keep your back close to the bench to protect your shoulders."),
+        ex("Skull Crusher", TRICEPS, listOf(), "Barbell", "Intermediate", "3 × 8–12",
+            "Lie on a bench holding the bar over your chest with arms straight|Bend only at the elbows to lower the bar toward your forehead|Extend back up, keeping your upper arms still",
+            "Use an EZ-bar if straight bars bother your wrists."),
+
+        // FOREARMS
+        ex("Wrist Curl", FOREARMS, listOf(), "Dumbbell", "Beginner", "3 × 15–20",
+            "Rest your forearms on your thighs, palms up, with the dumbbells hanging past your knees|Curl your wrists up as high as you can|Lower slowly until the weight rolls to your fingertips",
+            "Light weight, high reps. Forearms recover fast."),
+        ex("Reverse Curl", FOREARMS, listOf(BICEPS), "Barbell", "Beginner", "3 × 10–12",
+            "Grip the bar with palms facing down, hands shoulder-width|Curl the bar up while keeping your wrists straight|Lower under control",
+            "Use a lighter weight than your normal curl."),
+        ex("Farmer's Carry", FOREARMS, listOf(TRAPS, ABS), "Dumbbell", "Beginner", "3 × 30–40 m",
+            "Pick up heavy dumbbells and stand tall with shoulders back|Walk with short, quick steps without leaning|Set them down only when your grip is nearly gone",
+            "A simple way to build grip and a strong core together."),
+
+        // ABS
+        ex("Plank", ABS, listOf(SHOULDERS, GLUTES), "Bodyweight", "Beginner", "3 × 30–60 sec",
+            "Rest on your forearms with elbows under your shoulders|Make a straight line from head to heels|Squeeze abs and glutes and breathe steadily",
+            "Stop when your hips start to sag."),
+        ex("Hanging Leg Raise", ABS, listOf(FOREARMS), "Bodyweight", "Advanced", "3 × 8–12",
+            "Hang from a bar with a firm grip and shoulders pulled down|Raise your legs until they are parallel to the floor or higher|Lower slowly without swinging",
+            "Curl your pelvis up at the top to hit the abs, not just the hip flexors."),
+        ex("Cable Crunch", ABS, listOf(OBLIQUES), "Cable", "Intermediate", "3 × 10–15",
+            "Kneel below a high pulley holding the rope beside your head|Crunch down, bringing your elbows toward your thighs|Return slowly",
+            "Move your spine, not your hips."),
+        ex("Ab Wheel Rollout", ABS, listOf(SHOULDERS, LATS), "Bodyweight", "Advanced", "3 × 6–10",
+            "Kneel with the wheel under your shoulders and a rounded upper back|Roll forward as far as you can control|Pull back using your abs",
+            "Do not let your lower back sag. Shorten the range if it does."),
+        ex("Bicycle Crunch", ABS, listOf(OBLIQUES), "Bodyweight", "Beginner", "3 × 20 total",
+            "Lie on your back with hands lightly by your head|Bring one knee in as you rotate the opposite elbow toward it|Switch sides in a smooth pedaling motion",
+            "Slow and controlled beats fast and sloppy."),
+
+        // OBLIQUES
+        ex("Russian Twist", OBLIQUES, listOf(ABS), "Bodyweight", "Beginner", "3 × 20 total",
+            "Sit leaning back slightly with knees bent and feet raised or on the floor|Rotate your torso to tap the floor beside one hip|Switch to the other side",
+            "Rotate through your ribs, not just your arms."),
+        ex("Side Plank", OBLIQUES, listOf(GLUTES, SHOULDERS), "Bodyweight", "Beginner", "3 × 20–40 sec each side",
+            "Lie on your side with your elbow under your shoulder|Lift your hips so your body forms a straight line|Hold, then switch sides",
+            "Stack your feet or stagger them for balance."),
+        ex("Cable Woodchop", OBLIQUES, listOf(ABS, SHOULDERS), "Cable", "Intermediate", "3 × 10–12 each side",
+            "Set a pulley high and stand side-on, holding the handle with both hands|Pull diagonally down across your body, rotating through your torso|Return slowly to the start",
+            "Pivot your back foot so your hips can turn."),
+        ex("Dumbbell Side Bend", OBLIQUES, listOf(), "Dumbbell", "Beginner", "3 × 12–15 each side",
+            "Stand tall holding a dumbbell in one hand|Bend sideways at the waist toward the weight|Use your obliques to pull yourself back upright",
+            "Keep it controlled; don't twist forward or back."),
+
+        // QUADS
+        ex("Barbell Back Squat", QUADS, listOf(GLUTES, HAMSTRINGS, LOWER_BACK), "Barbell", "Intermediate", "4 × 5–8",
+            "Set the bar on your upper back, feet shoulder-width and toes slightly out|Brace your core, sit down and back until thighs are at least parallel|Drive through your whole foot to stand up",
+            "Keep your knees tracking in line with your toes."),
+        ex("Goblet Squat", QUADS, listOf(GLUTES, ABS), "Dumbbell", "Beginner", "3 × 10–12",
+            "Hold one dumbbell at your chest with elbows pointing down|Squat deep, keeping your chest tall|Stand back up by pushing the floor away",
+            "A great squat to learn first."),
+        ex("Leg Press", QUADS, listOf(GLUTES, HAMSTRINGS), "Machine", "Beginner", "3 × 10–15",
+            "Sit with your back flat and feet shoulder-width on the platform|Lower until your knees reach about 90°|Press up without locking your knees",
+            "Keep your hips on the seat. If they lift, you went too deep."),
+        ex("Walking Lunge", QUADS, listOf(GLUTES, HAMSTRINGS), "Dumbbell", "Intermediate", "3 × 10 per leg",
+            "Hold dumbbells at your sides and take a big step forward|Lower until both knees are at about 90°|Push through the front foot to step into the next rep",
+            "Keep your torso upright and steps long enough for your front shin to stay vertical."),
+        ex("Bulgarian Split Squat", QUADS, listOf(GLUTES, HAMSTRINGS), "Dumbbell", "Advanced", "3 × 8–10 per leg",
+            "Put your rear foot on a bench behind you and stand about two feet in front|Lower straight down until your front thigh is parallel|Drive up through the front heel",
+            "Brutal but extremely effective. Start with bodyweight."),
+        ex("Leg Extension", QUADS, listOf(), "Machine", "Beginner", "3 × 12–15",
+            "Sit with the pad resting on your lower shins|Extend your legs until they are straight|Lower slowly over 2–3 seconds",
+            "Pause and squeeze at the top for a stronger contraction."),
+
+        // CALVES
+        ex("Standing Calf Raise", CALVES, listOf(), "Machine", "Beginner", "4 × 10–15",
+            "Place the balls of your feet on the platform with shoulders under the pads|Rise as high as you can onto your toes|Lower slowly until your heels drop below the platform",
+            "Pause at the top and the bottom. Calves respond to full range."),
+        ex("Seated Calf Raise", CALVES, listOf(), "Machine", "Beginner", "3 × 12–20",
+            "Sit with your knees under the pad and balls of feet on the platform|Press up through your toes|Lower slowly into a deep stretch",
+            "Targets the soleus, the deeper calf muscle."),
+        ex("Single-Leg Calf Raise", CALVES, listOf(), "Bodyweight", "Beginner", "3 × 12–15 per leg",
+            "Stand on one foot on a step, holding something for balance|Rise as high as you can|Lower until the heel is below the step",
+            "Add a dumbbell once bodyweight gets easy."),
+
+        // TRAPS
+        ex("Barbell Shrug", TRAPS, listOf(FOREARMS), "Barbell", "Beginner", "3 × 10–15",
+            "Hold the bar at arm's length in front of your thighs|Lift your shoulders straight up toward your ears|Hold for a second, then lower slowly",
+            "Don't roll your shoulders. Straight up and down only."),
+        ex("Dumbbell Shrug", TRAPS, listOf(FOREARMS), "Dumbbell", "Beginner", "3 × 12–15",
+            "Hold dumbbells at your sides with arms straight|Shrug your shoulders up as high as possible|Lower under control",
+            "Use straps if your grip gives out before your traps do."),
+        ex("Rack Pull", TRAPS, listOf(LOWER_BACK, GLUTES, LATS), "Barbell", "Advanced", "3 × 5–8",
+            "Set the bar on pins at about knee height and grip it just outside your legs|Brace, then stand tall by driving your hips forward|Lower the bar back to the pins with control",
+            "A partial deadlift: heavy on the upper back, lighter on the legs."),
+        ex("Upright Row", TRAPS, listOf(SHOULDERS, BICEPS), "Barbell", "Intermediate", "3 × 8–12",
+            "Hold the bar with a shoulder-width grip in front of your thighs|Pull it up toward your chest, leading with your elbows|Lower slowly",
+            "Stop at about chest height to keep your shoulders happy."),
+
+        // LATS
+        ex("Pull-Up", LATS, listOf(BICEPS, FOREARMS, TRAPS), "Bodyweight", "Advanced", "3 × 5–10",
+            "Hang from a bar with an overhand grip a little wider than your shoulders|Pull your chest toward the bar, driving your elbows down|Lower to a full hang",
+            "Use a resistance band or assisted machine if you can't do full reps yet."),
+        ex("Lat Pulldown", LATS, listOf(BICEPS, TRAPS), "Cable", "Beginner", "3 × 8–12",
+            "Sit with your thighs locked under the pad and grip the bar wide|Pull it to your upper chest, driving your elbows down and back|Let the bar rise slowly until your arms are straight",
+            "Lean back only slightly. Don't use momentum."),
+        ex("Bent-Over Barbell Row", LATS, listOf(TRAPS, BICEPS, LOWER_BACK), "Barbell", "Intermediate", "4 × 6–10",
+            "Hinge forward at the hips with a flat back, bar hanging at arm's length|Row the bar to your lower ribs|Lower under control without standing up",
+            "Keep your torso angle fixed throughout the set."),
+        ex("One-Arm Dumbbell Row", LATS, listOf(BICEPS, TRAPS), "Dumbbell", "Beginner", "3 × 10–12 per arm",
+            "Place one hand and knee on a bench with a flat back|Row the dumbbell toward your hip|Lower until your arm is fully extended",
+            "Think about pulling your elbow to the ceiling."),
+        ex("Seated Cable Row", LATS, listOf(TRAPS, BICEPS), "Cable", "Beginner", "3 × 10–12",
+            "Sit tall with a slight knee bend and grip the handle|Pull it to your stomach while squeezing your shoulder blades|Return slowly until your lats are stretched",
+            "Don't rock your torso back and forth."),
+        ex("Straight-Arm Pulldown", LATS, listOf(TRICEPS), "Cable", "Intermediate", "3 × 12–15",
+            "Stand facing a high cable with arms straight and a slight hip hinge|Sweep the bar down to your thighs|Let it rise back up under control",
+            "A great lat isolation exercise. Keep your arms straight."),
+
+        // LOWER BACK
+        ex("Back Extension", LOWER_BACK, listOf(GLUTES, HAMSTRINGS), "Bodyweight", "Beginner", "3 × 12–15",
+            "Set the pad at hip level and cross your arms over your chest|Lower your torso until you feel a hamstring stretch|Raise back up to a straight line, no further",
+            "Don't hyperextend at the top."),
+        ex("Conventional Deadlift", LOWER_BACK, listOf(GLUTES, HAMSTRINGS, TRAPS, FOREARMS), "Barbell", "Advanced", "4 × 3–6",
+            "Stand with the bar over mid-foot and grip just outside your legs|Brace, flatten your back and push the floor away|Stand tall, then lower by pushing your hips back",
+            "Keep the bar dragging against your legs the whole way."),
+        ex("Good Morning", LOWER_BACK, listOf(HAMSTRINGS, GLUTES), "Barbell", "Intermediate", "3 × 8–10",
+            "Put a light barbell on your upper back with a slight knee bend|Push your hips back until your torso is nearly parallel to the floor|Drive your hips forward to stand",
+            "Go light. Technique first."),
+        ex("Superman", LOWER_BACK, listOf(GLUTES), "Bodyweight", "Beginner", "3 × 10–12",
+            "Lie face down with arms extended in front|Lift your arms, chest and legs a few inches off the floor|Hold for a second, then lower",
+            "Keep your neck neutral and look at the floor."),
+
+        // GLUTES
+        ex("Barbell Hip Thrust", GLUTES, listOf(HAMSTRINGS, QUADS), "Barbell", "Intermediate", "4 × 8–12",
+            "Sit with your upper back against a bench and a padded bar across your hips|Drive through your heels until your hips are fully extended|Lower under control without hyperextending your back",
+            "Tuck your chin and keep your ribs down."),
+        ex("Glute Bridge", GLUTES, listOf(HAMSTRINGS), "Bodyweight", "Beginner", "3 × 12–20",
+            "Lie on your back with knees bent and feet flat on the floor|Push through your heels and lift your hips|Squeeze your glutes at the top, then lower",
+            "Progress to single-leg or add weight on your hips."),
+        ex("Cable Kickback", GLUTES, listOf(HAMSTRINGS), "Cable", "Beginner", "3 × 12–15 per leg",
+            "Strap an ankle cuff to a low pulley and hold the frame for support|Kick your leg straight back, squeezing your glute|Return slowly without arching your back",
+            "A small range with a hard squeeze beats a big swing."),
+        ex("Dumbbell Step-Up", GLUTES, listOf(QUADS, HAMSTRINGS), "Dumbbell", "Beginner", "3 × 10 per leg",
+            "Hold dumbbells and place one foot fully on a box or bench|Drive through that heel to stand tall on top|Lower slowly back down",
+            "Use the top leg only; don't push off the back foot."),
+
+        // HAMSTRINGS
+        ex("Romanian Deadlift", HAMSTRINGS, listOf(GLUTES, LOWER_BACK), "Barbell", "Intermediate", "3 × 8–10",
+            "Stand tall holding the bar at your thighs with a slight knee bend|Push your hips back while the bar slides down your legs until you feel a deep hamstring stretch|Drive your hips forward to stand",
+            "Keep the bar close and your back flat."),
+        ex("Lying Leg Curl", HAMSTRINGS, listOf(CALVES), "Machine", "Beginner", "3 × 10–15",
+            "Lie face down with the pad just above your heels|Curl your heels toward your glutes|Lower slowly until your legs are almost straight",
+            "Keep your hips pressed into the bench."),
+        ex("Nordic Curl", HAMSTRINGS, listOf(GLUTES, CALVES), "Bodyweight", "Advanced", "3 × 4–8",
+            "Kneel with your ankles anchored under something stable|Lower your torso forward as slowly as you can|Catch yourself with your hands and push back up",
+            "One of the best exercises for strong, injury-resistant hamstrings."),
+        ex("Single-Leg Romanian Deadlift", HAMSTRINGS, listOf(GLUTES, LOWER_BACK), "Dumbbell", "Intermediate", "3 × 8–10 per leg",
+            "Hold a dumbbell and balance on one leg with a soft knee|Hinge forward while your other leg extends behind you|Return to standing by driving your hips forward",
+            "Use a wall or rack for balance if needed.")
+    )
+}
